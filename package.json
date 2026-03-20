@@ -1,0 +1,26 @@
+{
+	"name": "example-opentelemetry",
+	"version": "1.0.0",
+	"description": "An example of Open Telemetry",
+	"license": "ISC",
+	"author": "Dieter Oberkofler",
+	"type": "module",
+	"scripts": {
+		"test-prepare": "rm -rf signoz && git clone --depth=1 https://github.com/SigNoz/signoz.git && rm -rf signoz/.git",
+		"test-backend-up": "cd signoz/deploy && ./install.sh",
+		"test-backend-down": "cd signoz/deploy/docker && docker compose down -v",
+		"test-node-trace": "node src/test-trace.ts",
+		"lint": "oxlint -c oxlintrc.json && tsc"
+	},
+	"devDependencies": {
+		"oxlint": "^1.3.0",
+		"typescript": "^5.8.3"
+	},
+	"dependencies": {
+		"@opentelemetry/api": "^1.9.0",
+		"@opentelemetry/auto-instrumentations-node": "^0.60.1",
+		"@opentelemetry/exporter-trace-otlp-http": "^0.202.0",
+		"@opentelemetry/sdk-node": "^0.202.0",
+		"@opentelemetry/sdk-trace-web": "^2.0.1"
+	}
+}
