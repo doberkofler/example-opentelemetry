@@ -26,11 +26,7 @@ export const otelShutdown = async (): Promise<void> => {
 
 export const otelGetTracer = (name: string): Tracer => trace.getTracer(name);
 
-export const otelFetchGetJson = async (
-	url: string,
-	tracer: Tracer,
-	spanName: string = ''
-): Promise<JSON> => {
+export const otelFetchGetJson = async (url: string, tracer: Tracer, spanName: string = ''): Promise<JSON> => {
 	if (spanName.length === 0) {
 		spanName = `otelFetchGetJson "${url}"`;
 	}
