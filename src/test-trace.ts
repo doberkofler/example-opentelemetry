@@ -36,10 +36,10 @@ const testFetch = async (tracer: Tracer): Promise<void> => {
 const main = async (): Promise<void> => {
 	otelStart('http://localhost:4318/v1/traces');
 
-	const _tracer = otelGetTracer('test-trace');
+	const tracer = otelGetTracer('test-trace');
 
-	await testTimeout(_tracer);
-	await testFetch(_tracer);
+	await testTimeout(tracer);
+	await testFetch(tracer);
 
 	await otelShutdown();
 };

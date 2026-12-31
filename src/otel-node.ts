@@ -3,24 +3,24 @@ import {OTLPTraceExporter} from '@opentelemetry/exporter-trace-otlp-http';
 import {trace, context, type Tracer} from '@opentelemetry/api';
 export {type Tracer};
 
-let _sdk: NodeSDK | null = null;
+let sdk: NodeSDK | null = null;
 
 export const otelStart = (url: string): void => {
 	otelShutdown();
 
-	_sdk = new NodeSDK({
+	sdk = new NodeSDK({
 		traceExporter: new OTLPTraceExporter({
 			url,
 		}),
 	});
 
-	_sdk.start();
+	sdk.start();
 };
 
 export const otelShutdown = async (): Promise<void> => {
-	if (_sdk) {
-		await _sdk.shutdown();
-		_sdk = null;
+	if (sdk) {
+		await sdk.shutdown();
+		sdk = null;
 	}
 };
 
