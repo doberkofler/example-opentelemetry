@@ -12,10 +12,13 @@
 		"test-node-trace": "node src/test-trace.ts",
 		"typecheck": "tsc",
 		"lint": "oxlint -c oxlintrc.json",
-		"verify": "pnpm run typecheck && pnpm run lint"
+		"verify": "pnpm run typecheck && pnpm run lint",
+		"release": "release-it"
 	},
 	"devDependencies": {
+		"@release-it/conventional-changelog": "12.0.2",
 		"oxlint": "1.100.0",
+		"release-it": "21.3.0",
 		"typescript": "7.1.2"
 	},
 	"dependencies": {
