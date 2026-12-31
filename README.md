@@ -1,17 +1,33 @@
-# Purpose
+# example-opentelemetry
 
-An example of Open Telemetry.
+An example of OpenTelemetry instrumentation in Node.js.
 
-# How to setup
+## Setup
 
-- Use `pnpm run test-prepare` to install the dependencies
-- Use `pnpm run test-backend-up` to setup the SigNoz backend using Docker
-- Use `pnpm run test-backend-down` to remove the SigNoz backend using Docker
+```bash
+pnpm install
+pnpm run test-prepare
+```
 
-# Run tests
+## Backend
 
-- Use `pnpm run test-node-trace` to run a nodejs test
+```bash
+pnpm run test-backend-up
+pnpm run test-backend-down
+```
 
-# License
+## Run
+
+```bash
+pnpm run test-node-trace
+```
+
+## Verify
+
+```bash
+pnpm run verify
+```
+
+## License
 
 [MIT](LICENSE)

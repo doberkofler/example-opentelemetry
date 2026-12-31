@@ -2,7 +2,7 @@
 	"name": "example-opentelemetry",
 	"version": "1.0.0",
 	"description": "An example of Open Telemetry",
-	"license": "ISC",
+	"license": "MIT",
 	"author": "Dieter Oberkofler",
 	"type": "module",
 	"scripts": {
